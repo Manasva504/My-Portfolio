@@ -157,8 +157,8 @@
             <p class="current-focus">
               <i class="fa-solid fa-wrench" aria-hidden="true"></i>
               <span>
-                Currently building:
-                <a href="#projects">a live web console for my distributed file store</a>
+                Recently shipped:
+                <a href="#projects">DistributedFS v1.0, a distributed file store in Java</a>
                 | Learning: distributed systems &amp; system design
               </span>
             </p>
@@ -314,7 +314,7 @@
             <div class="project-card">
               <h3>
                 Distributed File Storage System
-                <span class="status-tag">Active</span>
+                <span class="status-tag">v1.0</span>
               </h3>
               <p>
                 A GFS/HDFS-inspired distributed file store in plain Java with
@@ -322,14 +322,14 @@
                 chunks, stored twice across 3 storage-node processes over HTTP,
                 so you can kill a node and every file still downloads intact.
                 Heartbeats detect a dead node in about 5 seconds, an on-demand
-                repair restores 2 verified copies, and crash-safe uploads use a
-                write-ahead marker with an atomic manifest commit.
+                repair restores 2 verified copies, and uploads and deletes are
+                crash-safe through write-ahead markers. A live web console
+                shows node health and where every chunk lives.
               </p>
               <p class="project-impact">
                 <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-                629 tests + 10 stress tests in CI · 63 MiB/s verified downloads ·
-                failure detected in ~5 s, repaired in 1.7 s (64 MiB, loopback
-                benchmark)
+                781 tests + 10 stress tests in CI · 67 MiB/s verified downloads ·
+                failure detected in ~5 s, repaired in 1.7 s
               </p>
               <div class="tech-tags">
                 <span class="tech-tag">Java</span>
@@ -338,6 +338,7 @@
                 <span class="tech-tag">SHA-256</span>
                 <span class="tech-tag">Replication</span>
                 <span class="tech-tag">GitHub Actions</span>
+                <span class="tech-tag">Web Console</span>
               </div>
               <div class="project-links">
                 <a
@@ -355,6 +356,14 @@
                 >
                   <i class="fa-brands fa-github" aria-hidden="true"></i>
                   GitHub
+                </a>
+                <a
+                  href="https://github.com/Manasva504/DistributedFS/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  Release v1.0
                 </a>
               </div>
             </div>
