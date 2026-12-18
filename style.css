@@ -694,6 +694,119 @@ nav a:hover {
   opacity: 0.6;
 }
 
+/* The hidden attribute must win over .project-links a { display: inline-flex } */
+.project-links a[hidden] {
+  display: none;
+}
+
+/* ---------- Featured project cards ----------
+   Full-row cards for the strongest projects. The screenshot spans the card
+   width so its text stays readable; the text sits below it, in two columns
+   on wide screens and stacked on phones. */
+
+.project-card.featured {
+  width: 100%;
+  max-width: 1000px;
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--color-bg-alt);
+}
+
+.project-card.featured:hover {
+  transform: translateY(-4px);
+}
+
+.project-shot {
+  display: block;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-bg-alt);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-body {
+  padding: 24px;
+}
+
+.project-card.featured .project-pitch {
+  min-height: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.project-highlights {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+
+.project-highlights li {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.project-highlights li::marker {
+  color: var(--color-primary);
+}
+
+@media screen and (min-width: 900px) {
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "pitch pitch"
+      "highlights impact"
+      "highlights tags"
+      "highlights links";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 32px;
+    padding: 28px 32px;
+  }
+
+  .project-body h3 {
+    grid-area: title;
+  }
+
+  .project-body .project-pitch {
+    grid-area: pitch;
+  }
+
+  .project-body .project-highlights {
+    grid-area: highlights;
+    margin-bottom: 0;
+  }
+
+  .project-body .project-impact {
+    grid-area: impact;
+    align-self: start;
+  }
+
+  .project-body .tech-tags {
+    grid-area: tags;
+    align-self: start;
+  }
+
+  .project-body .project-links {
+    grid-area: links;
+    align-self: start;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .project-body {
+    padding: 18px 16px;
+  }
+}
+
 /* ---------- Education ---------- */
 
 .education {
