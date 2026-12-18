@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#021024" />
     <meta
       name="description"
-      content="Portfolio of Manasva Dhaka, a B.Tech IT undergraduate building full-stack MERN and AI-powered projects, plus backend and distributed systems in Java."
+      content="Portfolio of Manasva Dhaka, a B.Tech IT undergraduate building backend and distributed systems in Java — a payments backend with live fraud scoring and a replicated distributed file store — plus full-stack MERN and AI-powered projects."
     />
 
     <!-- TODO: replace og:image with a real screenshot of the site (must stay an absolute URL) -->
     <meta property="og:title" content="Manasva's Portfolio" />
     <meta
       property="og:description"
-      content="Portfolio of Manasva Dhaka, a B.Tech IT undergraduate building full-stack MERN and AI-powered projects, plus backend and distributed systems in Java."
+      content="Portfolio of Manasva Dhaka, a B.Tech IT undergraduate building backend and distributed systems in Java — a payments backend with live fraud scoring and a replicated distributed file store — plus full-stack MERN and AI-powered projects."
     />
     <meta
       property="og:image"
@@ -158,7 +158,7 @@
               <i class="fa-solid fa-wrench" aria-hidden="true"></i>
               <span>
                 Recently shipped:
-                <a href="#projects">DistributedFS v1.0, a distributed file store in Java</a>
+                <a href="#projects">LedgerGuard v1.0.0 (payments backend) and DistributedFS v1.0.0 (distributed file store)</a>
                 | Learning: distributed systems &amp; system design
               </span>
             </p>
@@ -311,62 +311,190 @@
           <h2 class="section-title">PROJECTS</h2>
 
           <div class="projects-container">
-            <div class="project-card">
-              <h3>
-                Distributed File Storage System
-                <span class="status-tag">v1.0</span>
-              </h3>
-              <p>
-                A GFS/HDFS-inspired distributed file store in plain Java with
-                zero dependencies. Files stream into 1 MiB SHA-256-verified
-                chunks, stored twice across 3 storage-node processes over HTTP,
-                so you can kill a node and every file still downloads intact.
-                Heartbeats detect a dead node in about 5 seconds, an on-demand
-                repair restores 2 verified copies, and uploads and deletes are
-                crash-safe through write-ahead markers. A live web console
-                shows node health and where every chunk lives.
-              </p>
-              <p class="project-impact">
-                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-                781 tests + 10 stress tests in CI · 67 MiB/s verified downloads ·
-                failure detected in ~5 s, repaired in 1.7 s
-              </p>
-              <div class="tech-tags">
-                <span class="tech-tag">Java</span>
-                <span class="tech-tag">Distributed Systems</span>
-                <span class="tech-tag">REST API</span>
-                <span class="tech-tag">SHA-256</span>
-                <span class="tech-tag">Replication</span>
-                <span class="tech-tag">GitHub Actions</span>
-                <span class="tech-tag">Web Console</span>
+            <!-- Featured projects. Every claim and number below is taken from
+                 each repo's README / v1.0.0 release notes; keep them exact. -->
+            <article class="project-card featured">
+              <a
+                class="project-shot"
+                href="https://github.com/Manasva504/LedgerGuard/blob/v1.0.0/docs/images/dashboard-live.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open the full-size LedgerGuard dashboard screenshot"
+              >
+                <img
+                  src="images/ledgerguard-dashboard.jpg"
+                  alt="LedgerGuard live dashboard: payment counters, a table of live payments decided by the fraud model, and analysts working the review desk"
+                  loading="lazy"
+                  width="1440"
+                  height="967"
+                />
+              </a>
+              <div class="project-body">
+                <h3>
+                  LedgerGuard
+                  <span class="status-tag">v1.0.0</span>
+                </h3>
+                <p class="project-pitch">
+                  A payments backend that never loses or double-applies money,
+                  scores every payment for fraud before the money moves, and
+                  keeps paying when the fraud model goes down.
+                </p>
+                <ul class="project-highlights">
+                  <li>
+                    Double-entry PostgreSQL ledger: crash tests kill the app at
+                    5 points mid-payment; every retry pays exactly once.
+                  </li>
+                  <li>
+                    5,000 random parallel transfers keep the total unchanged; 50
+                    threads sending one key make exactly one payment.
+                  </li>
+                  <li>
+                    XGBoost fraud scoring via a FastAPI service, with a 150 ms
+                    deadline, circuit breaker and fallback rules.
+                  </li>
+                  <li>
+                    Demo: risk service killed about 50 s at 20 payments/s;
+                    fallback decided 970 payments; all 17,115 requests answered
+                    201.
+                  </li>
+                  <li>
+                    Held payments are pushed to the least-busy analyst on duty;
+                    a live dashboard shows analysts working the review desk.
+                  </li>
+                </ul>
+                <p class="project-impact">
+                  <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                  <span>
+                    293 Java tests (271 against real PostgreSQL) + 161 Python
+                    tests · 182.8 payments/s with scoring, 462.7/s with the
+                    model down, 0 errors (benchmark on one laptop)
+                  </span>
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">Spring Boot</span>
+                  <span class="tech-tag">PostgreSQL</span>
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">FastAPI</span>
+                  <span class="tech-tag">XGBoost</span>
+                  <span class="tech-tag">Testcontainers</span>
+                  <span class="tech-tag">GitHub Actions</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Manasva504/LedgerGuard"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    GitHub
+                  </a>
+                  <a
+                    href="https://github.com/Manasva504/LedgerGuard/releases/tag/v1.0.0"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                    Release v1.0.0
+                  </a>
+                  <!-- Demo video placeholder: add the video URL as href and
+                       remove the hidden attribute once it is recorded. -->
+                  <a hidden target="_blank" rel="noopener">
+                    <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                    Demo video
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <a
-                  href="https://github.com/Manasva504/DistributedFS#what-the-demos-print"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  See it run
-                </a>
-                <a
-                  href="https://github.com/Manasva504/DistributedFS"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <i class="fa-brands fa-github" aria-hidden="true"></i>
-                  GitHub
-                </a>
-                <a
-                  href="https://github.com/Manasva504/DistributedFS/releases/tag/v1.0.0"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  Release v1.0
-                </a>
+            </article>
+
+            <article class="project-card featured">
+              <a
+                class="project-shot"
+                href="https://github.com/Manasva504/DistributedFS/blob/v1.0.0/docs/images/console-degraded-1440x900.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open the full-size DistributedFS web console screenshot"
+              >
+                <img
+                  src="images/distributedfs-console.jpg"
+                  alt="DistributedFS web console with node 1 down: storage node cards, a chunk map showing node 1's copy as unreachable, and files marked at risk"
+                  loading="lazy"
+                  width="1440"
+                  height="900"
+                />
+              </a>
+              <div class="project-body">
+                <h3>
+                  DistributedFS
+                  <span class="status-tag">v1.0.0</span>
+                </h3>
+                <p class="project-pitch">
+                  A distributed file store in plain Java with no dependencies:
+                  files are split into SHA-256-checked chunks, every chunk is
+                  stored twice across 3 storage node processes, and a web
+                  console shows it all.
+                </p>
+                <ul class="project-highlights">
+                  <li>
+                    Files stream into 1 MiB chunks; downloads check every chunk
+                    and the whole file with SHA-256 before sending a byte.
+                  </li>
+                  <li>
+                    2 copies of every chunk on different nodes: kill a node and
+                    uploads and downloads go on.
+                  </li>
+                  <li>
+                    Heartbeats every 2 s mark a node DOWN after 3 failed checks;
+                    on-demand repair restores 2 verified copies.
+                  </li>
+                  <li>
+                    Crash-safe uploads and deletes: a write-ahead marker and
+                    single commit point, finished or undone on restart.
+                  </li>
+                </ul>
+                <p class="project-impact">
+                  <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                  <span>
+                    781 tests + 10 stress tests in CI · 67.1 MiB/s verified
+                    download · node failure detected in 5.20 s, repaired in
+                    1.69 s (benchmark medians, one laptop)
+                  </span>
+                </p>
+                <div class="tech-tags">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">Distributed Systems</span>
+                  <span class="tech-tag">REST API</span>
+                  <span class="tech-tag">SHA-256</span>
+                  <span class="tech-tag">Replication</span>
+                  <span class="tech-tag">GitHub Actions</span>
+                  <span class="tech-tag">Web Console</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/Manasva504/DistributedFS"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    GitHub
+                  </a>
+                  <a
+                    href="https://github.com/Manasva504/DistributedFS/releases/tag/v1.0.0"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                    Release v1.0.0
+                  </a>
+                  <!-- Demo video placeholder: add the video URL as href and
+                       remove the hidden attribute once it is recorded. -->
+                  <a hidden target="_blank" rel="noopener">
+                    <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                    Demo video
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
 
             <div class="project-card">
               <h3>Student Management System</h3>
